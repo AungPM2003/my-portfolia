@@ -33,8 +33,16 @@ export const components: PortableTextComponents = {
     ),
   },
   marks: {
-    textColor: ({ children, value }) => (
-      <span style={{ color: value.value }}> {children}</span>
+    colorStyle: ({ children, value }) => (
+      <span
+        style={{
+          color: value?.text?.value,
+          backgroundColor: value?.background?.value,
+        }}
+        className="rounded-md px-1 py-0.5"
+      >
+        {children}
+      </span>
     ),
   },
   block: {
@@ -57,5 +65,6 @@ export const components: PortableTextComponents = {
         <p className="text-sm">{children}</p>
       </div>
     ),
+
   },
 };

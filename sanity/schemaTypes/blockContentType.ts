@@ -40,8 +40,13 @@ export const blockContent = defineType({
           },
           //simple text input color
           {
-            title: "Color",
-            type: "textColor",
+            title: "Text and Background",
+            name: "colorStyle",
+            type: "object",
+            fields: [
+              { title: "Text Color", name: "text", type: "simplerColor" },
+              { title: "Background Color", name: "background", type: "simplerColor" },
+            ],
           },
         ],
       },

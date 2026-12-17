@@ -4,6 +4,8 @@ import { ArrowsPointingOutIcon } from "@heroicons/react/20/solid";
 import { useState } from "react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { nightOwl } from "react-syntax-highlighter/dist/esm/styles/prism";
+
+
 type Props = {
   language: string;
   codeString: string;
@@ -14,6 +16,7 @@ export default function HighLighter({ language, codeString, filename }: Props) {
   function handleOnClick() {
     setIsExpanded(() => !isExpanded);
   }
+  if (codeString === "") return null
   return (
     <figure className="border-deep-2 rounded-xl border">
       <figcaption className="rounded-t-xl3 bg-deep-2/40 text-tag text-headings flex items-center justify-between gap-3 py-2 pr-2 pl-4 font-mono">
@@ -23,21 +26,29 @@ export default function HighLighter({ language, codeString, filename }: Props) {
       <SyntaxHighlighter
         language={language}
         style={nightOwl}
+        wrapLongLines
         customStyle={{
           margin: 0,
           padding: "1.25rem",
           fontSize: "14px",
           lineHeight: 1.65,
         }}
+        codeTagProps={{
+          style: {
+            whiteSpace: "pre-wrap",
+            overflowWrap: "anywhere",
+          },
+        }}
       >
-        {isExpanded
-          ? textSplitter({
+        {
+          isExpanded
+            ? textSplitter({
               text: codeString.trimEnd(),
               startpoint: 0,
               endpoint: 20,
               replaceItem: "...",
             })
-          : codeString.trimEnd()}
+            : codeString.trimEnd()}
       </SyntaxHighlighter>
       <div
         className="bg-deep-2/40 flex w-full cursor-pointer justify-center rounded-b-xl py-2"

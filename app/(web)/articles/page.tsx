@@ -9,7 +9,7 @@ type PageProps = {
   searchParams: Promise<{ [key: string]: string }>;
 };
 
-export const revalidate = 60;
+// export const revalidate = 60;
 
 export default async function page({ searchParams }: PageProps) {
   await connection();
