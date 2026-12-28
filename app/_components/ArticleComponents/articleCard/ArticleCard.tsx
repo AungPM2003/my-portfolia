@@ -20,27 +20,27 @@ export default async function index({ filter }: componentProps) {
   if (filterArticles.length <= 0) return <EmptyCard filter={filter} />;
 
   return (
-    <article className="grid gap-2 py-4 text-white min-[500px]:grid-cols-2 xl:grid-cols-3">
+    <article className="grid gap-y-4 gap-x-5 py-4 text-white min-[500px]:grid-cols-2 xl:grid-cols-3">
       {filterArticles.map((article) => (
-        <Link href={`articles/${article.slug?.current}`} className="border-deep-2 bg-deep-2/40 rounded-lg border flex flex-col gap-2 hover:-translate-y-1.5
+        <Link href={`articles/${article.slug?.current}`} className="border-deep-2 bg-deep-2/40 rounded-lg border flex flex-col gap-4 hover:-translate-y-1.5
          hover:border-[#ff6b6b]/70
          hover:shadow-[0_12px_30px_rgba(0,0,0,0.45),0_0_24px_rgba(255,107,107,0.18)] transition duration-300"
           key={article._id}>
 
           {article?.poster ? (
-            <Image
-              src={urlFor(article.poster)
-                .width(400)
-                .height(200)
-                .auto("format")
-                .url()}
-              className="w-full rounded-lg object-cover"
-              width={400}
-              height={200}
-              alt={article.title || "Image"}
-            />
+            <div className="relative w-full aspect-2/1 ">
+              <Image
+                src={urlFor(article.poster)
+                  .auto("format")
+                  .width(400)
+                  .height(250)
+                  .url()}
+                fill
+                className="rounded-t-lg"
+                alt={article.title || "Image"}
+              />
+            </div>
           ) : null}
-
           <div className="flex flex-col ps-4 gap-2 h-full">
             <div className="flex gap-3">
               {article.catergories?.map((catergory) => (

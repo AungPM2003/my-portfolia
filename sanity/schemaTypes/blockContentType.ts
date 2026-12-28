@@ -1,6 +1,14 @@
 import { defineArrayMember, defineType } from "sanity";
 import { PhotoIcon } from "@heroicons/react/20/solid";
 
+// above your defineType
+const colorList = [
+  { label: "Cyan", value: "#00add8" },
+  { label: "Navy (for cyan)", value: "#0b1f2a" },
+  { label: "Black", value: "#000000" },
+  { label: "Green", value: "#bbf7d0" },
+  { label: "Custom...", value: "custom" }, // opens the color picker
+];
 export const blockContent = defineType({
   title: "Block Content",
   name: "blockContent",
@@ -44,8 +52,8 @@ export const blockContent = defineType({
             name: "colorStyle",
             type: "object",
             fields: [
-              { title: "Text Color", name: "text", type: "simplerColor" },
-              { title: "Background Color", name: "background", type: "simplerColor" },
+              { title: "Text Color", name: "text", type: "simplerColor", options: { colorList } },
+              { title: "Background Color", name: "background", type: "simplerColor", options: { colorList } },
             ],
           },
         ],
@@ -63,3 +71,6 @@ export const blockContent = defineType({
     }),
   ],
 });
+
+
+
