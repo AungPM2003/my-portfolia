@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import SideNav from "@/app/_components/NavComponents/sideNav";
 import { SanityLive } from "@/sanity/lib/live";
+import BgSwitch from "../_components/BackgroundComponents/BgSwitch";
 
 export const metadata: Metadata = {
   title: {
@@ -26,6 +27,7 @@ export default function RootLayout({
       className={`${inter.className} ${mono.className} h-full scroll-smooth font-bold tracking-wide antialiased motion-safe:scroll-smooth`}
     >
       <body className="bg-deep-1 text-text-secondary text-default h-full min-h-full">
+        <BgSwitch />
         <div className="grid h-dvh w-full grid-rows-[3rem_1fr] gap-4">
           <Header />
           <div className="container mx-auto grid gap-6 overflow-hidden lg:grid-cols-[200px_1fr]">
@@ -44,5 +46,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-//
