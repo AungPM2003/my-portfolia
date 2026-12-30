@@ -23,9 +23,18 @@ export const ARTICLE_QUERY = defineQuery(
   }
   `,
 );
-//querying for all article Card
+//querying for all article Card by category
+export const ARTICLES_BY_CATERGORIES_QUERY = defineQuery(
+  `*[_type == "article" && ($catergory == "" || $catergory in catergories[] -> title)]{
+    _id,title,slug,poster,publishedAt,timeToRead,catergories[] -> {_id,title},body[style=="normal"][0]{
+      children[0]{text}
+    }
+  }`,
+);
+
+//querying for all articles
 export const ARTICLES_QUERY = defineQuery(
-  `*[_type == "article" ]{
+  `*[_type == "article"]{
     _id,title,slug,poster,publishedAt,timeToRead,catergories[] -> {_id,title},body[style=="normal"][0]{
       children[0]{text}
     }

@@ -473,16 +473,40 @@
                       {
                         "type": "object",
                         "attributes": {
-                          "_key": {
+                          "text": {
                             "type": "objectAttribute",
                             "value": {
-                              "type": "string"
+                              "type": "inline",
+                              "name": "simplerColor"
+                            },
+                            "optional": true
+                          },
+                          "background": {
+                            "type": "objectAttribute",
+                            "value": {
+                              "type": "inline",
+                              "name": "simplerColor"
+                            },
+                            "optional": true
+                          },
+                          "_type": {
+                            "type": "objectAttribute",
+                            "value": {
+                              "type": "string",
+                              "value": "colorStyle"
                             }
                           }
                         },
                         "rest": {
-                          "type": "inline",
-                          "name": "textColor"
+                          "type": "object",
+                          "attributes": {
+                            "_key": {
+                              "type": "objectAttribute",
+                              "value": {
+                                "type": "string"
+                              }
+                            }
+                          }
                         }
                       }
                     ]
@@ -785,6 +809,36 @@
     }
   },
   {
+    "name": "simplerColor",
+    "type": "type",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "simplerColor"
+          }
+        },
+        "label": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "value": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
     "name": "highlightColor",
     "type": "type",
     "value": {
@@ -825,36 +879,6 @@
           "value": {
             "type": "string",
             "value": "textColor"
-          }
-        },
-        "label": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "string"
-          },
-          "optional": true
-        },
-        "value": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "string"
-          },
-          "optional": true
-        }
-      }
-    }
-  },
-  {
-    "name": "simplerColor",
-    "type": "type",
-    "value": {
-      "type": "object",
-      "attributes": {
-        "_type": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "string",
-            "value": "simplerColor"
           }
         },
         "label": {

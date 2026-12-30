@@ -97,9 +97,12 @@ export type BlockContent = Array<
             _type: "link";
             _key: string;
           }
-        | ({
+        | {
+            text?: SimplerColor;
+            background?: SimplerColor;
+            _type: "colorStyle";
             _key: string;
-          } & TextColor)
+          }
       >;
       level?: number;
       _type: "block";
@@ -152,6 +155,12 @@ export type Author = {
   bio?: BlockContent;
 };
 
+export type SimplerColor = {
+  _type: "simplerColor";
+  label?: string;
+  value?: string;
+};
+
 export type HighlightColor = {
   _type: "highlightColor";
   label?: string;
@@ -160,12 +169,6 @@ export type HighlightColor = {
 
 export type TextColor = {
   _type: "textColor";
-  label?: string;
-  value?: string;
-};
-
-export type SimplerColor = {
-  _type: "simplerColor";
   label?: string;
   value?: string;
 };
@@ -287,9 +290,9 @@ export type AllSanitySchemaTypes =
   | SanityImageCrop
   | SanityImageHotspot
   | Author
+  | SimplerColor
   | HighlightColor
   | TextColor
-  | SimplerColor
   | Code
   | SanityImagePaletteSwatch
   | SanityImagePalette
@@ -347,8 +350,35 @@ export type ARTICLE_QUERY_RESULT = {
 } | null;
 
 // Source: sanity/queries/query.ts
+// Variable: ARTICLES_BY_CATERGORIES_QUERY
+// Query: *[_type == "article" && ($catergory == "" || $catergory in catergories[] -> title)]{    _id,title,slug,poster,publishedAt,timeToRead,catergories[] -> {_id,title},body[style=="normal"][0]{      children[0]{text}    }  }
+export type ARTICLES_BY_CATERGORIES_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  slug: Slug | null;
+  poster: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  } | null;
+  publishedAt: string | null;
+  timeToRead: number | null;
+  catergories: Array<{
+    _id: string;
+    title: string | null;
+  }> | null;
+  body: {
+    children: {
+      text: string | null;
+    } | null;
+  } | null;
+}>;
+
+// Source: sanity/queries/query.ts
 // Variable: ARTICLES_QUERY
-// Query: *[_type == "article" ]{    _id,title,slug,poster,publishedAt,timeToRead,catergories[] -> {_id,title},body[style=="normal"][0]{      children[0]{text}    }  }
+// Query: *[_type == "article"]{    _id,title,slug,poster,publishedAt,timeToRead,catergories[] -> {_id,title},body[style=="normal"][0]{      children[0]{text}    }  }
 export type ARTICLES_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
@@ -391,7 +421,8 @@ declare global {
     '*[_type=="author"][0]{\n    _id,authorImage,bio,name\n  }': AUTHOR_QUERY_RESULT;
     '*[_type=="catergory"]{\n        _id,title,slug,description,"articleCount":count(*[_type=="article" && references(^._id)])\n    }': CATERGORIES_QUERY_RESULT;
     '*[_type == "article" && slug.current == $slug][0]{\n    body,title,publishedAt,timeToRead,\n    "categories":catergories[]->{_id,title},\n    "headings":body[style=="heading"].children[]{text,_key},\n  }\n  ': ARTICLE_QUERY_RESULT;
-    '*[_type == "article" ]{\n    _id,title,slug,poster,publishedAt,timeToRead,catergories[] -> {_id,title},body[style=="normal"][0]{\n      children[0]{text}\n    }\n  }': ARTICLES_QUERY_RESULT;
+    '*[_type == "article" && ($catergory == "" || $catergory in catergories[] -> title)]{\n    _id,title,slug,poster,publishedAt,timeToRead,catergories[] -> {_id,title},body[style=="normal"][0]{\n      children[0]{text}\n    }\n  }': ARTICLES_BY_CATERGORIES_QUERY_RESULT;
+    '*[_type == "article"]{\n    _id,title,slug,poster,publishedAt,timeToRead,catergories[] -> {_id,title},body[style=="normal"][0]{\n      children[0]{text}\n    }\n  }': ARTICLES_QUERY_RESULT;
     '*[_type == "article" && $catergory in catergories[]->title]{\n    _id,title,slug,catergories[] -> {title}\n  }\n  ': TITLE_QUERY_RESULT;
   }
 }
