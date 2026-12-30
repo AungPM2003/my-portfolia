@@ -1,19 +1,20 @@
 import { urlFor } from "@/sanity/lib/image";
-import { sanityFetch } from "@/sanity/lib/live";
-import { ARTICLES_QUERY } from "@/sanity/queries/query";
+
+
 import { ArrowRightIcon } from "@heroicons/react/20/solid";
 import ArticleTag from "@/app/_components/ArticleComponents/articleTag/ArticleTag"
 import EmptyCard from "@/app/_components/ArticleComponents/emptyCard/EmptyCard"
 import ArticleTimeDate from "@/app/_components/ArticleComponents/articleTimeDate/ArticleTimeDate"
 import Image from "next/image";
 import Link from "next/link";
+import { getArticles } from "@/app/lib/query";
 
 type componentProps = {
   filter: string;
 };
 
 export default async function index({ filter }: componentProps) {
-  const { data: articles } = await sanityFetch({ query: ARTICLES_QUERY });
+  const { data: articles } = await getArticles();
   const filterArticles = articles.filter((article) =>
     article.catergories?.some((item) => item.title == filter),
   );
